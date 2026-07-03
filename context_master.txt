@@ -1,0 +1,157 @@
+# CONTEXTO MAESTRO — Oliver Travé García
+*Actualizado: junio 2026 · Pegar al inicio de cualquier conversación nueva*
+
+---
+
+## 1. QUIÉN SOY
+
+30 años, El Prat de Llobregat (Barcelona). Último año de DAM en iLERNA (nota media ~9), solo faltan las prácticas para el título. En septiembre 2026 empiezo DAW (programa conjunto DAM+DAW).
+Inglés B2 (First Certificate), speaking necesita práctica.
+Contacto: drenthe10@gmail.com · github.com/Coprat95 · linkedin.com/in/oliver-travé-garcía-610540209
+
+**Prácticas:** Kenned Group, empiezo 6 julio 2026. Grupo con logística propia + equipo de programación pequeño (2 personas) que desarrolla su propio ERP y lo vende/adapta a otras empresas. Stack: FastAPI (Python) + PHP backend, JS/TypeScript frontend. No se casan con ninguna tecnología. El 99% del código se genera con IA (Claude Code, Cursor, Codex). Objetivo: perfil fullstack autónomo en unos meses. Posible incorporación post-prácticas.
+
+**NeonBeat en Play Store:** subida (versionCode 2, targetSdk 35), en prueba interna. Pendiente completar 12 testers Alpha (14 días) para pedir producción. Sin trabajo activo mientras dure la espera.
+
+---
+
+## 2. NIVEL TÉCNICO ACTUAL
+
+**Kotlin / Android:** NeonBeat Pro (~90% vibecoding). Leo y entiendo el código, detecto bugs visuales, aplico cambios quirúrgicos, describo problemas con precisión. No construiría nada desde cero sin IA.
+
+**Flutter / Dart (básico-medio):** aprendido en ~9 días. Nonna App (ecommerce muebles vintage, 15+ pantallas) hecha casi manualmente sin IA — es lo que realmente sé hacer solo.
+Domino: StatelessWidget/StatefulWidget + setState, Navigator (push/pushReplacement/pop + paso de datos), GridView/ListView.builder, TextField con validación, FutureBuilder + initState + late Future, HTTP package + async/await + jsonDecode + factory fromJson, Stack/Positioned, RichText, BottomNavigationBar, AppBar, filtrado con .where()/.toLowerCase()/.contains(), BoxDecoration/AppColors, estructura screens/components/core.
+Apps hechas: IMC Calculator, Buscador Superhéroes, Citas App, Users App, Products App, Nonna App.
+
+**Backend:** Java (POO completa, Hibernate básico). SQL nivel medio-avanzado (JOINs, subqueries, triggers, procedimientos, funciones, seguridad — MySQL/PostgreSQL/SQLite).
+
+**Herramientas:** Git/GitHub, Android Studio, VS Code, IntelliJ, NetBeans, Eclipse, Docker (básico), Trello/Scrum básico.
+
+**Repos:** neonbeat-player-public · flutter_learning_roadmap · mi-formacion-java · sql-learning-journey (todos en github.com/Coprat95)
+
+---
+
+## 3. CÓMO TRABAJO CON IA (metodología fija)
+
+**Herramientas y jerarquía:**
+- **Cursor** (Hobby gratuito) = agente principal. Modo AUTO siempre, nunca seleccionar modelo manualmente. 50 premium requests/mes reservados para Agent Mode en tareas complejas.
+- **Opencode** = secundaria, cuando se agoten tokens de Cursor. Conectado a Google AI Studio (Gemini 2.5 Pro gratis).
+- **Claude.ai / Google AI Studio** = respaldo, solo para consultas puntuales y para ENTENDER lo que Cursor generó, no para generar código.
+
+**Reglas de trabajo:**
+- **Estándar de industria por encima de lo propietario o legacy.** Si hay un formato/herramienta que ya es el estándar de facto en producción (ej. `AGENTS.md` sobre `.cursorrules`), vamos siempre con ese, aunque el curso o un tutorial mencione el otro. Lo señalo explícitamente cuando aplique — Oliver no tiene aún experiencia laboral para detectarlo solo, así que esta responsabilidad es mía por defecto en cada decisión de este tipo.
+- Un proyecto activo a la vez, llevado hasta que duela (hasta tener que refactorizar algo mal hecho).
+- Funcionalidad a funcionalidad, nunca pedir todo de golpe.
+- Prompt con contexto completo: qué existe (@archivo), qué quiero, qué restricciones. Nunca prompts vagos tipo "hazme un login".
+- Al recibir código: leer entero → identificar bloques (imports/modelo/lógica/UI) → preguntar el "por qué" de cada decisión → profundizar en UNA cosa hasta el 70% → predecir antes de ejecutar → anotar lo no entendido.
+- Ante errores: nunca decir "no funciona". Dar error completo + ubicación + hipótesis propia (aunque esté mal).
+- Cierre de sesión: ¿qué construí?, ¿qué entendí?, ¿qué me falta entender?
+- No añadir todos los archivos al contexto (diluye atención del modelo).
+- Prefiero funciones completas listas para pegar, sin explicaciones largas si el fix es obvio. No quiero cambios no pedidos ni archivos no relacionados tocados.
+
+**Objetivo dual:** fundamentos reales de programación + integración real en flujo de trabajo con IA, en paralelo. La meta no es programar sin IA, es tener criterio técnico para DIRIGIR a la IA: saber qué pedir, detectar cuando algo está mal aunque funcione, tomar decisiones que la IA no puede tomar sola.
+
+**Tipo de proyecto preferido:** apps o APIs propias (obligan a pensar en estructura/datos/errores/estados) por encima de páginas estáticas.
+
+**Orden sugerido de proyectos:** 1) App Flutter (actual) → 2) API propia (nunca hecha) → 3) Conexiones a APIs externas (ya tengo experiencia, NeonBeat).
+
+---
+
+## 4. PROYECTO ACTUAL — API REST con FastAPI
+
+**Por qué este proyecto:** es el stack que usaré en Kenned Group, da ventaja real de cara a julio 2026, es el mejor vehículo para aprender IA + prompting + Cursor a la vez, y evita la complejidad de APIs externas (cripto/bolsa) mientras se afianza la base.
+La app de bolsa/cripto queda aparcada como **proyecto 2**, para cuando esta API esté sólida.
+
+**Método de trabajo del proyecto:** fase a fase, feature a feature. Cada feature sigue el ciclo:
+prompting profesional → Cursor ejecuta → revisión con checklist → predicción antes de ejecutar → ejecución → comparación (¿pasó lo que predije?) → 3 notas de cierre de sesión (qué construí / qué entendí / qué me falta entender).
+
+### Fases del proyecto
+
+**Fase 0 — Setup**
+- Instalar Cursor · crear repo · estructura inicial
+- Crear `AGENTS.md` (formato estándar actual, sustituye a `.cursorrules` — lo leen Cursor, Claude Code, Opencode y Codex por igual)
+- Crear entorno virtual · instalar FastAPI + Uvicorn
+- *Ejercicio: ¿para qué sirve un entorno virtual en Python?* → **✅ resuelto:** aísla las dependencias de cada proyecto para que no choquen versiones entre proyectos distintos.
+
+**Fase 1 — Primera ruta**
+- Crear `main.py` · router `health.py`
+- `GET /health` → `{ "status": "ok", "version": "0.1.0" }`
+- Conectar router al `main.py`
+- *Ejercicio: ¿por qué usamos `/health` y no `/`?*
+
+**Fase 2 — Base de datos**
+- Conectar SQLite · crear modelo `User`
+- Migración con Alembic
+- *Ejercicio: diferencia entre modelo SQLAlchemy y schema Pydantic*
+
+**Fase 3 — Autenticación**
+- `/auth/register` · `/auth/login`
+- JWT · bcrypt · dependency de autenticación
+- *Ejercicio: ¿por qué no guardamos contraseñas en texto plano?*
+
+**Fase 4 — CRUD**
+- GET, POST, PUT, DELETE
+- Paginación · filtros
+
+**Fase 5 — Tests + documentación**
+- pytest · README · limpieza de docs
+
+**Estado actual:** ✅ Fase 0 completada (1 julio 2026). ✅ Fase 1 completada y verificada por el propio Oliver (3 julio 2026) → creados `main.py`, `routers/__init__.py`, `routers/health.py` mediante Cursor en modo Plan→Build. Endpoint `GET /health` probado en navegador (`{"status":"ok","version":"0.1.0"}`, 200 OK) y en Swagger UI (`/docs`). Servidor arrancado con `uvicorn main:app --reload` en puerto 8000. Conceptos entendidos con solidez: qué es un endpoint, flujo cliente-servidor-router-función-JSON, decorador (`@router.get`) como registro de ruta al arrancar (no reactivo en tiempo real), qué es un router y por qué se separa de `main.py`, dict de Python, para qué sirve `/docs` y `/openapi.json`. Pendiente de práctica repetida para fijar el flujo completo con más soltura. Próximo paso: **Fase 2 — Base de datos** (SQLite + SQLAlchemy + modelo User + Alembic).
+
+**Notas prácticas de esta sesión (para no repetir errores):**
+- `Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass` hay que repetirlo en cada terminal nueva de Cursor antes de `.\venv\Scripts\activate` (el permiso es por sesión, no permanente).
+- Usar SIEMPRE la terminal integrada de Cursor, no abrir terminales de Windows aparte — mezclar sesiones (una con venv activado y otra sin él) genera confusión y errores de puerto ocupado.
+- Si Cursor deja un proceso Uvicorn corriendo de fondo tras un Build, y luego arrancas tú otro, da error de puerto ocupado. Solución: `Get-Process python -ErrorAction SilentlyContinue | Stop-Process -Force` antes de arrancar.
+- El explorador de archivos de Cursor no siempre responde a `Ctrl+Shift+E` de forma fiable en esta instalación; a veces hay que ir por el árbol de archivos visible tras crear/abrir un archivo, o por File → Open Folder.
+- El historial de sesiones de agente ("New Agent") no siempre queda accesible después ("No agents yet" aunque se haya ejecutado un Build) — cuando Cursor devuelva un plan o resumen importante, pegarlo en la conversación con Claude para que quede guardado, no confiar solo en el historial de Cursor.
+
+**Nota sobre uso de Cursor (nivel cero, primera vez usándolo):**
+- La vista **"New Agent"** en la barra lateral es donde se escriben los prompts — el agente lee `AGENTS.md` automáticamente y tiene acceso real al sistema (crea/modifica archivos, ejecuta comandos), a diferencia de una conversación normal.
+- Dos modos dentro del cuadro de prompt: **Build** (ejecuta directo, para tareas conocidas) y **Plan** (muestra el plan antes de tocar nada, para tareas grandes/desconocidas).
+- El selector de modelo (ej. "Composer 2.5 Fast") debe quedarse en modo AUTO / el modelo por defecto de Cursor — nunca cambiarlo a mano a Claude/GPT-5 en plan gratuito.
+- Para crear archivos nuevos correctamente en Windows: usar el botón **"New File"** del explorador de Cursor (no "Guardar como" desde un archivo en blanco, genera duplicados de extensión tipo `.md.md`). Tener activado "Mostrar extensiones de archivo" en el Explorador de Windows para evitar este error.
+
+---
+
+## 5. CÓMO ARRANCAR UNA CONVERSACIÓN NUEVA (si se llena de tokens)
+
+Cuando una conversación con Claude se queda sin espacio de contexto, no intentes seguir en la misma: abre una **nueva conversación** y pega esto al principio, en este orden:
+
+1. **Pega este archivo completo** (`contexto_maestro.md`) — da el perfil técnico, la metodología y el marco conceptual completo sin tener que reexplicar nada.
+2. **Añade el estado real del proyecto**, en 3-4 líneas:
+   - En qué fase estoy (de la lista de la sección 4)
+   - Qué archivo(s) toqué por última vez
+   - Qué funcionaba y qué no cuando corté
+   - Qué iba a hacer a continuación
+3. **Si hay código relevante**, pega solo el bloque concreto sobre el que quieres seguir trabajando (no el proyecto entero) — igual que la regla de "no @mention todos los archivos" en Cursor.
+4. **Primer prompt sugerido** para retomar:
+   ```
+   Aquí tienes mi contexto completo [pegado arriba]. Estoy en Fase X del
+   proyecto FastAPI, acabo de hacer [tarea]. Quiero seguir con [siguiente
+   paso]. Antes de darme código, dime si te falta algo del contexto.
+   ```
+
+**Buena práctica paralela en Cursor/Opencode:** usar `/compact` antes de abrir una sesión nueva para resumir el contexto sin perder lo importante (ver sección 3 de guardarraíles). Aquí en Claude.ai el equivalente manual es este archivo + las 3-4 líneas de estado.
+
+**Mantén este archivo vivo:** cada vez que termine una fase o cambie algo estructural del proyecto (stack, decisiones de arquitectura), actualiza la sección 4 antes de guardarlo de nuevo. Así el archivo siempre refleja la realidad actual, no una foto de junio 2026.
+
+---
+
+## 6. MARCO CONCEPTUAL (curso Mouredev — Desarrollo con IA)
+
+- **Dato clave:** 84% de devs usa IA, 41% del código en producción es IA-generado, solo 36% de confianza en resultados → la supervisión humana cierra ese gap. No sustituye la IA, sustituye quien la usa mejor.
+- **Vibecoding vs desarrollo profesional:** vibecoding = prompt→acepta→pega sin criterio. Profesional = prompt→lee→entiende→predice→ejecuta. El vibecoding no es malo, es peligroso sin criterio.
+- **Buen prompt = ROL + CONTEXTO + TAREA + RESTRICCIONES + FORMATO.** Reduce el indeterminismo natural de la IA.
+- **Guardarraíles (harness engineering), de simple a complejo:** prompt básico → prompting → AGENTS.md → Skills → Comandos → MCPs → Spec Driven Development → Multiagentes.
+- **AGENTS.md:** system prompt persistente del proyecto (stack, comandos, estructura, convenciones, prohibiciones). 30 líneas útiles > 300 que nadie lee.
+- **Spec Driven Development:** tú defines spec → agente propone plan → tú validas → agente implementa → se autovalida con criterios de aceptación → tú revisas. Feature a feature, nunca todo de golpe.
+- **Modelos:** potente (Opus/GPT-5) para arquitectura/decisiones complejas; medio (Sonnet/Gemini Pro) para desarrollo diario; rápido/barato (Flash/Mini) para autocompletado. Nunca el más potente por defecto.
+- **Regla de oro del curso:** la IA ejecuta, tú eres el responsable. Ganan valor: definir specs, diseñar arquitectura, revisar/validar, detectar soluciones malas aunque funcionen. Pierden valor: sintaxis de memoria, recordar APIs, velocidad de tipeo.
+
+---
+
+## 7. SEÑAL DE QUE VOY BIEN
+
+No es "sé programar sin IA". Es que cuando la IA me propone algo, soy capaz de decir "esto no me cuadra porque..." aunque no sepa el porqué técnico exacto — esa intuición se desarrolla con práctica y reflexión, no con más cursos.
+
+**El perfil objetivo: criterio técnico + dominio de herramientas IA.** Es hacia donde va el mercado y lo que Kenned Group ya aplica en producción.
